@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#082a20">
+<title>สำรวจวันหยุดช่วงปีใหม่ | Asia Hydro Service &amp; Part</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#121a36; --muted:#4a5170; --card:#ffffff;
+  --pink:#e3c371; --purple:#b8892b; --indigo:#14503c; --night:#082a20;
+  --ok:#2e9e6b; --err:#b4233f; --line:#e6dcc0;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
+button,label,select,input{touch-action:manipulation}
+body{overflow-wrap:anywhere;min-height:100dvh}
+body{font-size:17px;margin:0;font-family:'Kanit',system-ui,sans-serif;color:var(--ink);line-height:1.6;min-height:100vh;
+  background:linear-gradient(180deg,#082a20 0,#14503c 280px,#e6e0cf 650px,#faf5e8 100%) fixed;}
+.sky{position:absolute;inset:0 0 auto 0;height:520px;overflow:hidden;pointer-events:none}
+.star{position:absolute;background:#fff;border-radius:50%;opacity:.8;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15;transform:scale(.6)}}
+.moon{position:absolute;top:26px;right:22px;width:64px;height:64px;border-radius:50%;
+  box-shadow:inset -18px 6px 0 0 #fff4c2;filter:drop-shadow(0 0 14px #fff1a8)}
+.wrap{position:relative;max-width:640px;margin:0 auto;padding:18px 14px calc(40px + env(safe-area-inset-bottom))}
+header{text-align:center;color:#fff;padding:34px 8px 22px}
+header .tag{letter-spacing:.3em;font-size:.8rem;opacity:.9}
+header h1{margin:6px 0 2px;font-size:2.1rem;line-height:1.15;font-weight:700;text-shadow:0 2px 18px rgba(243,220,160,.45)}
+header h2{margin:0;font-weight:500;font-size:1.15rem;color:#f3dca0}
+header p{margin:12px 0 0;font-size:.95rem}
+.card{background:var(--card);border:1px solid #fff;
+  border-radius:20px;padding:18px;margin:14px 0;box-shadow:0 10px 30px rgba(15,27,61,.18)}
+.card h3{margin:0 0 12px;font-size:1.25rem;color:#0e3a2b;display:flex;gap:8px;align-items:center}
+.card ul{margin:6px 0 0;padding-left:20px}
+.card li{margin:7px 0;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.chip{background:#14503c;color:#fff;border-radius:999px;padding:5px 16px;font-size:.95rem;font-weight:600}
+.shift{border-radius:14px;padding:12px 14px;margin:8px 0;background:#f8f4e8;border:1px solid var(--line)}
+.shift b.money{color:#0e3a2b;background:#f3dca0;padding:1px 8px;border-radius:6px;white-space:nowrap;font-weight:700}
+.card li b{color:#9a1c3a;font-weight:700}
+.warn li b{color:var(--err)}
+.warn{background:#fff5f9;border-color:#ffc2dc}
+.warn h3{color:var(--err)}
+.note-small{font-size:.92rem;color:var(--muted)}
+label.lbl{display:block;font-weight:600;font-size:1.05rem;color:#0e3a2b;margin:20px 0 7px}
+.req{color:var(--err)}
+input[type=text],select,textarea{width:100%;font:inherit;font-size:18px;padding:13px 14px;min-height:52px;border-radius:12px;
+  border:1.5px solid #b8a77a;background:#fff;color:var(--ink);outline:none;transition:.15s}
+::placeholder{color:#8a8670;opacity:1}
+input:focus,select:focus,textarea:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(184,137,43,.28)}
+.invalid{border-color:var(--err)!important}
+.ic{width:1.15em;height:1.15em;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;vertical-align:-.2em;flex:none}
+.card h3 .ic{width:1.35em;height:1.35em;color:var(--purple)}
+.warn h3 .ic{color:var(--err)}
+.shift{display:flex;gap:10px;align-items:flex-start}
+.shift .ic{width:1.4em;height:1.4em;margin-top:2px;color:var(--indigo)}
+.meta{display:flex;flex-direction:column;gap:4px;align-items:center;margin-top:12px;font-size:.95rem}
+.meta span{display:inline-flex;gap:6px;align-items:center}
+.opt span{display:flex;align-items:center;justify-content:center;gap:7px}
+.cta{margin-top:18px}
+.back{background:none;border:0;color:#fff;font:inherit;cursor:pointer;display:inline-flex;gap:6px;align-items:center;padding:4px 0;margin-bottom:6px}
+.link{background:none;border:0;color:var(--indigo);text-decoration:underline;font:inherit;cursor:pointer;padding:0}
+.btn .ic{margin-right:6px}
+.err{color:var(--err);font-size:.92rem;margin-top:3px;display:none}
+.err.show{display:block}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.opt span{min-height:48px;display:block;text-align:center;padding:14px 6px;font-size:1rem;white-space:nowrap;border-radius:14px;border:1.5px solid #b8a77a;background:#fff;font-weight:500;transition:.15s}
+.opt input:checked+span{background:#14503c;color:#fff;border-color:#14503c;box-shadow:0 6px 16px rgba(15,27,61,.35)}
+.opt input:focus-visible+span{outline:3px solid rgba(184,137,43,.5)}
+.hidden{display:none!important}
+.member{background:#faf7ee;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;position:relative}
+.member .row{display:grid;grid-template-columns:1fr;gap:8px}
+.member .head{display:flex;justify-content:space-between;align-items:center;font-weight:600;font-size:1rem;color:var(--indigo);margin-bottom:6px}
+.btn{min-height:48px;font:inherit;font-weight:600;border:0;border-radius:14px;padding:12px 18px;cursor:pointer;transition:.15s}
+.btn:active{transform:scale(.98)}
+.btn-add{width:100%;background:#fff;border:2px dashed var(--purple);color:var(--indigo)}
+.btn-add:disabled{opacity:.45;cursor:not-allowed}
+.btn-del{background:#ffe3ee;color:var(--err);padding:8px 16px;min-height:40px;font-size:.9rem;border-radius:10px}
+.btn-main{width:100%;font-size:1.2rem;padding:15px;color:#fff;background:linear-gradient(135deg,#a51d2a,#cc3340);box-shadow:0 10px 24px rgba(15,27,61,.35),inset 0 0 0 1.5px #c9a24a}
+.btn-main:disabled{opacity:.6;cursor:wait}
+.total{margin-top:14px;padding:14px;border-radius:16px;text-align:center;background:linear-gradient(135deg,#fff4d6,#f3e0a6);font-weight:500}
+.total .tn{margin-top:2px;font-size:1.1rem}.total b{font-size:2.4rem;color:#14503c;line-height:1.2;margin-right:6px}
+.accept{display:flex;gap:10px;align-items:flex-start;margin-top:16px;padding:12px;border-radius:14px;background:#fff;border:1.5px solid var(--line)}
+.accept input{width:22px;height:22px;margin-top:3px;accent-color:var(--purple);flex:none}
+.banner{margin-top:12px;padding:12px;border-radius:12px;font-size:.92rem;display:none}
+.banner.show{display:block}
+.banner.info{background:#fff4d6;color:var(--indigo)}
+.banner.bad{background:#ffe3ee;color:var(--err)}
+footer{text-align:center;margin-top:22px;font-size:.9rem;color:#0e3a2b;font-weight:500}
+footer button{background:none;border:0;color:var(--indigo);text-decoration:underline;cursor:pointer;font:inherit}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(8,42,32,.72);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:0}
+.modal .box{background:#fff;width:100%;max-width:560px;max-height:92vh;max-height:92dvh;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;overflow:auto;border-radius:24px 24px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));animation:up .25s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+@media(min-width:600px){.modal{align-items:center;padding:16px}.modal .box{border-radius:24px}.member .row{grid-template-columns:1fr 170px}}
+.ok-ico{width:60px;height:60px;border-radius:50%;margin:0 auto 8px;background:linear-gradient(135deg,#59d6a0,var(--ok));color:#fff;font-size:34px;display:grid;place-items:center}
+.modal h2{text-align:center;margin:0 0 4px}
+.sum{width:100%;border-collapse:collapse;margin:12px 0;font-size:.95rem}
+.sum td{padding:7px 4px;border-bottom:1px solid #eee;vertical-align:top}
+.sum td:first-child{color:var(--muted);width:38%}
+.shot{background:#fff7d6;border-radius:12px;padding:10px;font-size:.88rem;text-align:center;margin:10px 0}
+@media(max-width:360px){body{font-size:16px}header h1{font-size:1.7rem}input[type=text],select,textarea{font-size:17px}.wrap{padding-left:10px;padding-right:10px}.card{padding:14px}.opt span{font-size:.88rem;padding:13px 4px}.chip{padding:5px 12px}}
+@media(max-height:480px) and (orientation:landscape){.modal{align-items:flex-start}.modal .box{max-height:100dvh;border-radius:0 0 20px 20px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+pre.code{background:#1e1b3a;color:#e7e2ff;padding:12px;border-radius:12px;font-size:12px;line-height:1.5;overflow:auto;max-height:50vh;white-space:pre;tab-size:2}
+.busy{position:fixed;inset:0;z-index:80;background:rgba(8,42,32,.84);display:flex;align-items:center;justify-content:center;padding:20px}
+.busy .bx{background:#fff;border-radius:22px;padding:26px 22px;max-width:360px;width:100%;text-align:center}
+.spin{width:54px;height:54px;border-radius:50%;border:5px solid #e6dcc0;border-top-color:#14503c;margin:0 auto 14px;animation:sp 0.9s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.bar{height:6px;border-radius:6px;background:#e6dcc0;overflow:hidden;margin:14px 0 4px}
+.bar i{display:block;height:100%;width:40%;background:#14503c;border-radius:6px;animation:bar 1.4s ease-in-out infinite}
+@keyframes bar{0%{margin-left:-40%}100%{margin-left:100%}}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--night);color:#fff;padding:10px 18px;border-radius:999px;z-index:99;font-size:.9rem}
+</style>
+<style>
+input[type=date]{appearance:none;-webkit-appearance:none;width:100%;min-height:52px;text-align:left;font:inherit;font-size:18px;padding:13px 14px;border-radius:12px;border:1.5px solid #b8a77a;background:#fff;color:var(--ink);outline:none}
+input[type=date]:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(184,137,43,.28)}
+input[type=date].invalid{border-color:var(--err)}
+.dates>div{min-width:0}
+input[type=date]{max-width:100%;min-width:0}
+.dates{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:560px){.dates{grid-template-columns:1fr 1fr;gap:14px}}
+.days{margin-top:14px;padding:14px;border-radius:16px;text-align:center;background:#fff4d6;font-weight:500}
+.days b{font-size:2.2rem;color:#14503c;margin-right:6px;line-height:1.2}
+.days.bad{background:#ffe3ee;color:var(--err)}
+.navlink{text-align:center;margin-top:18px}
+
+.star{border-radius:50%;background:#fff;opacity:.85;top:-10px!important}
+.santa{display:block;width:104px;height:104px;margin:0 auto 4px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+#form.card{border-top:4px solid #b3202a}
+
+/* ===== WOW: Christmas night ===== */
+.card{position:relative;z-index:1;box-shadow:0 14px 34px rgba(0,0,0,.2),0 0 0 1px rgba(201,162,74,.55)}
+#form.card{border-top:0;padding-top:28px;overflow:hidden}
+#form.card::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:repeating-linear-gradient(135deg,#b3202a 0 10px,#fff 10px 20px)}
+header{position:relative;z-index:2;padding-top:44px}
+header h1{background:linear-gradient(90deg,#fff 0,#f7e2a6 25%,#fff 50%,#f7e2a6 75%,#fff 100%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 2px 14px rgba(243,220,160,.45))}
+header .tag{color:#f3dca0}
+.santa{width:112px;height:112px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.4)) drop-shadow(0 0 16px rgba(255,214,120,.35))}
+.scene{position:relative;z-index:0;margin:-54px -14px -40px;line-height:0;pointer-events:none}
+.scene svg{width:100%;height:auto;display:block}
+.lights{position:absolute;left:0;right:0;top:0;height:60px;z-index:3;pointer-events:none;overflow:hidden}
+.lights svg{position:absolute;inset:0;width:100%;height:100%}
+.bulb{position:absolute;width:11px;height:15px;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;transform:translateX(-50%)}
+.bulb::before{content:"";position:absolute;left:2px;top:-4px;width:7px;height:5px;background:#3b3b3b;border-radius:2px}
+.sleigh{position:absolute;top:70px;left:-150px;width:130px;opacity:.95;filter:drop-shadow(0 0 8px rgba(255,220,130,.7))}
+.btn-main{position:relative;overflow:hidden}
+.btn-main::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-20deg)}
+.confetti{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px}
+footer{position:relative;z-index:1}
+@media(prefers-reduced-motion:no-preference){
+  .star{animation:snow linear infinite!important}
+  @keyframes snow{from{transform:translate(0,-10px)}to{transform:translate(22px,560px)}}
+  header h1{animation:shimmer 7s linear infinite}
+  @keyframes shimmer{to{background-position:-200% 0}}
+  .bulb{animation:glow 1.8s ease-in-out infinite alternate}
+  @keyframes glow{from{opacity:.45;filter:brightness(.8)}to{opacity:1;filter:brightness(1.3)}}
+  .sleigh{animation:fly 30s linear infinite}
+  .sleigh svg{animation:bob 3s ease-in-out infinite}
+  @keyframes fly{from{transform:translateX(0)}to{transform:translateX(calc(100vw + 320px))}}
+  @keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+  .santa{animation:float 4s ease-in-out infinite}
+  @keyframes float{50%{transform:translateY(-6px)}}
+  .btn-main::after{animation:sweep 3.4s ease-in-out infinite}
+  @keyframes sweep{0%,55%{left:-60%}100%{left:130%}}
+  .confetti i{animation:cf linear forwards}
+  @keyframes cf{to{transform:translate(var(--dx),110vh) rotate(var(--rot))}}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-users" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/></symbol>
+<symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v12M15 9.5A3 3 0 0 0 12 8c-1.7 0-3 .9-3 2.2s1.3 2 3 2.3 3 1 3 2.3-1.3 2.2-3 2.2a3 3 0 0 1-3-1.5"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01"/></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+<symbol id="i-camera" viewBox="0 0 24 24"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+<symbol id="i-next" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+</svg>
+<div class="sky" id="sky"><div class="sleigh" aria-hidden="true"><svg viewBox="0 0 130 44">
+<path d="M52 24C40 24 34 22 28 20M52 28C44 28 36 28 22 28" stroke="#ffd873" stroke-width="1.2" fill="none"/>
+<g fill="#7a4a2b"><ellipse cx="22" cy="26" rx="10" ry="5.5"/><circle cx="35" cy="19" r="4.5"/><ellipse cx="6" cy="26" rx="8" ry="5"/><circle cx="17" cy="20" r="3.8"/></g>
+<g stroke="#7a4a2b" stroke-width="2" stroke-linecap="round"><path d="M16 30v9M28 30v9M2 30v8M11 30v8"/></g>
+<g stroke="#9c6a43" stroke-width="1.5" fill="none" stroke-linecap="round"><path d="M35 15l-2-7M35 15l4-6M17 16l-2-6M17 16l4-5"/></g>
+<circle cx="39" cy="19.5" r="1.8" fill="#e53935"/>
+<path d="M62 14h40q8 0 8 8l-5 12H66q-10 0-7-9z" fill="#c62832"/>
+<path d="M58 38q22 6 52-2" stroke="#ffd873" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+<circle cx="86" cy="12" r="6" fill="#c62832"/><circle cx="86" cy="14.5" r="4" fill="#fff"/><circle cx="86" cy="4.5" r="2" fill="#fff"/>
+</svg></div></div>
+
+<div class="lights" id="lights" aria-hidden="true"></div>
+<div class="wrap">
+  <header>
+    <svg class="santa" viewBox="0 0 120 120" aria-hidden="true">
+<path d="M22 62C24 30 50 8 84 12c10 2 14 10 8 16 8 10 6 22 4 34z" fill="#c62832"/>
+<circle cx="99" cy="22" r="10" fill="#fff"/>
+<path d="M24 74h72v12c0 14-14 22-36 22S24 100 24 86z" fill="#f6c9a6"/>
+<rect x="16" y="56" width="88" height="20" rx="10" fill="#fff"/>
+<path d="M18 80c-2 26 18 38 42 38s44-12 42-38c-10 12-22 14-42 14S28 92 18 80z" fill="#fff" stroke="#e6e6e6" stroke-width="1.5"/>
+<circle cx="47" cy="82" r="3.4" fill="#2a2a2a"/><circle cx="73" cy="82" r="3.4" fill="#2a2a2a"/>
+<circle cx="38" cy="90" r="5" fill="#f4a3a0" opacity=".7"/><circle cx="82" cy="90" r="5" fill="#f4a3a0" opacity=".7"/>
+<circle cx="60" cy="90" r="5.5" fill="#e98a74"/>
+<path d="M36 96c8-8 18-4 24-2 6-2 16-6 24 2-4 12-18 8-24 6-6 2-20 6-24-6z" fill="#fff" stroke="#e6e6e6" stroke-width="1.5"/>
+</svg>
+    <div class="tag">MERRY CHRISTMAS &amp; HAPPY NEW YEAR</div>
+    <h1>สำรวจวันหยุดช่วงปีใหม่</h1>
+    <h2>Asia Hydro Service &amp; Part</h2>
+    <div class="meta"><span><svg class="ic"><use href="#i-cal"/></svg> แบบสำรวจความประสงค์หยุดช่วงปีใหม่</span></div>
+  </header>
+  <div class="scene"><svg viewBox="0 0 400 100" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<defs><linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e9e3d3"/></linearGradient></defs>
+<path d="M0 62C60 40 120 52 190 60S330 38 400 54V100H0z" fill="#bcd3c6" opacity=".55"/>
+<g transform="translate(18 44) scale(1)"><path d="M20 0L40 28H30L46 52H0L16 28H6z" fill="#0a3a2b"/><path d="M20 0L26 9H14zM13 29L20 40L27 29zM9 52h22l-3-8H12z" fill="#fff" opacity=".9"/><rect x="18" y="52" width="5" height="7" fill="#4a2f1b"/></g><g transform="translate(70 59.6) scale(0.7)"><path d="M20 0L40 28H30L46 52H0L16 28H6z" fill="#0f4a37"/><path d="M20 0L26 9H14zM13 29L20 40L27 29zM9 52h22l-3-8H12z" fill="#fff" opacity=".9"/><rect x="18" y="52" width="5" height="7" fill="#4a2f1b"/></g><g transform="translate(318 46.6) scale(0.95)"><path d="M20 0L40 28H30L46 52H0L16 28H6z" fill="#0a3a2b"/><path d="M20 0L26 9H14zM13 29L20 40L27 29zM9 52h22l-3-8H12z" fill="#fff" opacity=".9"/><rect x="18" y="52" width="5" height="7" fill="#4a2f1b"/></g><g transform="translate(362 62.199999999999996) scale(0.65)"><path d="M20 0L40 28H30L46 52H0L16 28H6z" fill="#0f4a37"/><path d="M20 0L26 9H14zM13 29L20 40L27 29zM9 52h22l-3-8H12z" fill="#fff" opacity=".9"/><rect x="18" y="52" width="5" height="7" fill="#4a2f1b"/></g><g transform="translate(270 64.8) scale(0.6)"><path d="M20 0L40 28H30L46 52H0L16 28H6z" fill="#124f3b"/><path d="M20 0L26 9H14zM13 29L20 40L27 29zM9 52h22l-3-8H12z" fill="#fff" opacity=".9"/><rect x="18" y="52" width="5" height="7" fill="#4a2f1b"/></g>
+<path d="M0 78C70 62 130 74 200 72S330 60 400 74V100H0z" fill="url(#hill)"/>
+<circle cx="120" cy="82" r="1.6" fill="#fff"/><circle cx="250" cy="84" r="1.4" fill="#fff"/>
+</svg></div>
+
+<div id="pgInfo">
+  <section class="card">
+    <h3><svg class="ic"><use href="#i-alert"/></svg> ข้อควรทราบ</h3>
+    <ul>
+      <li>แบบสำรวจนี้ <b>ยังไม่ใช่การลา</b> ใช้แจ้งความประสงค์หยุดช่วงปีใหม่ 2027 เท่านั้น</li>
+      <li>ต้อง <b>บันทึกลาในระบบบริษัท</b> ด้วย การลาจึงจะสมบูรณ์</li>
+      <li><b>ส่งได้ครั้งเดียว</b> ส่งแล้วแก้ไขหรือส่งเพิ่มไม่ได้ ตรวจวันที่ให้ถูกก่อนกดยืนยัน</li>
+      <li>ใครที่ <b>ลาล่วงหน้าและอนุมัติแล้ว</b> จะ <b>ขอลาฉุกเฉินต่อจากวันที่อนุมัติ</b> อีกไม่ได้</li>
+      <li>บันทึกเสร็จแล้ว <b>แคปหน้าจอ</b> เก็บไว้เป็นหลักฐาน</li>
+    </ul>
+  </section>
+
+  <label class="accept" for="ack" style="position:relative;z-index:1">
+    <input type="checkbox" id="ack">
+    <span><b>ฉันอ่านและเข้าใจแล้ว</b></span>
+  </label>
+  <div class="cta" style="position:relative;z-index:1"><button type="button" class="btn btn-main" id="goForm" disabled>รับทราบ ไปกรอกแบบสำรวจ <svg class="ic"><use href="#i-next"/></svg></button></div>
+</div>
+
+<div id="pgForm" class="hidden">
+  <button type="button" class="back" id="goInfo" style="position:relative;z-index:1"><svg class="ic"><use href="#i-back"/></svg> กลับไปอ่านข้อควรทราบ</button>
+  <form class="card" id="form" novalidate autocomplete="off">
+    <h3><svg class="ic"><use href="#i-edit"/></svg> แบบสำรวจวันหยุด</h3>
+
+    <label class="lbl" for="empId">รหัสพนักงาน <span class="req">*</span></label>
+    <input type="text" id="empId" inputmode="text" autocapitalize="characters" autocorrect="off" spellcheck="false" enterkeyhint="next" maxlength="30" placeholder="เช่น AH001">
+    <div class="err" id="e-empId"></div>
+
+    <label class="lbl" for="name">ชื่อ - นามสกุล พนักงาน <span class="req">*</span></label>
+    <input type="text" id="name" enterkeyhint="next" maxlength="100" placeholder="ชื่อ นามสกุล">
+    <div class="err" id="e-name"></div>
+
+    <label class="lbl" for="dept">แผนก / ฝ่าย <span class="req">*</span></label>
+    <input type="text" id="dept" enterkeyhint="done" maxlength="100" placeholder="พิมพ์ระบุแผนก / ฝ่าย">
+    <div class="err" id="e-dept"></div>
+
+    <div class="dates">
+      <div>
+        <label class="lbl" for="startDate">หยุดตั้งแต่วันที่ <span class="req">*</span></label>
+        <input type="date" id="startDate">
+        <div class="err" id="e-startDate"></div>
+      </div>
+      <div>
+        <label class="lbl" for="endDate">ถึงวันที่ <span class="req">*</span></label>
+        <input type="date" id="endDate">
+        <div class="err" id="e-endDate"></div>
+      </div>
+    </div>
+    <div class="days hidden" id="daysBox"><b id="days">0</b>วัน (นับรวมวันหยุดสุดสัปดาห์)</div>
+
+    <label class="lbl" for="reason">หมายเหตุ (ถ้ามี)</label>
+    <textarea id="reason" rows="3" maxlength="300" placeholder="ระบุเพิ่มเติม (ไม่บังคับ)"></textarea>
+    <div class="err" id="e-reason"></div>
+
+    <div class="banner" id="banner"></div>
+    <div style="margin-top:18px"><button type="submit" class="btn btn-main" id="submitBtn"><svg class="ic"><use href="#i-check"/></svg>ยืนยันการส่งแบบสำรวจ</button></div>
+  </form>
+</div>
+
+  <footer>
+    <div class="navlink"><a href="index.html" style="color:#14503c;font-weight:600">ไปหน้าลงทะเบียนงาน NEW YEAR PARTY 2027</a></div>
+    <div style="margin-top:10px">© Asia Hydro Service &amp; Part Co., Ltd.</div>
+  </footer>
+</div>
+
+<div class="busy hidden" id="busy" role="alertdialog" aria-live="polite"><div class="bx"><div class="spin"></div><b style="font-size:1.1rem">กำลังบันทึกข้อมูล…</b><div class="bar"><i></i></div><div class="note-small" id="busyMsg">ระบบกำลังประมวลผล อาจใช้เวลา 10–30 วินาที<br><b>กรุณาอย่าปิดหน้านี้หรือกดซ้ำ</b></div><div class="note-small" style="margin-top:8px">ผ่านไป <span id="busyTime">0</span> วินาที</div></div></div>
+
+<div class="modal hidden" id="ntModal" role="dialog" aria-modal="true" style="z-index:60">
+  <div class="box">
+    <h2 style="text-align:left">ข้อควรทราบ</h2>
+    <ul id="ntList" style="padding-left:20px;margin:8px 0 16px"></ul>
+    <button class="btn btn-main" id="ntOk">รับทราบ</button>
+  </div>
+</div>
+
+<div class="modal hidden" id="cfModal" role="dialog" aria-modal="true">
+  <div class="box">
+    <h2>ตรวจข้อมูลอีกครั้ง</h2>
+    <div class="shot" style="background:#ffe9ec;color:#7a1020">กดยืนยันแล้ว <b>แก้ไขไม่ได้</b> ตรวจว่าชื่อและวันที่ถูกต้อง</div>
+    <table class="sum" id="cfTable"></table>
+    <label class="accept" for="cfAck" style="margin-top:6px">
+      <input type="checkbox" id="cfAck">
+      <span><b>ฉันรับทราบ</b> ว่าส่งแล้วแก้ไขหรือส่งเพิ่มไม่ได้</span>
+    </label>
+    <div style="text-align:center;margin:10px 0 14px"><button type="button" class="link" id="ntOpen">อ่านข้อควรทราบอีกครั้ง</button></div>
+    <button class="btn btn-main" id="cfOk" disabled>ยืนยัน บันทึกเลย</button>
+    <button class="btn btn-add" id="cfBack" style="margin-top:10px">กลับไปแก้</button>
+  </div>
+</div>
+
+<div class="modal hidden" id="okModal" role="dialog" aria-modal="true">
+  <div class="box">
+    <div class="ok-ico"><svg class="ic" style="width:32px;height:32px;stroke-width:3"><use href="#i-check"/></svg></div>
+    <h2>บันทึกเรียบร้อย</h2>
+    <div class="note-small" style="text-align:center">นี่เป็นแค่การสำรวจ ยังไม่ใช่การอนุมัติลา</div>
+    <table class="sum" id="sumTable"></table>
+    <div class="shot"><svg class="ic"><use href="#i-camera"/></svg> กรุณาแคปหน้าจอนี้เก็บไว้เป็นหลักฐาน</div>
+    <button class="btn btn-main" id="okClose">ปิด</button>
+  </div>
+</div>
+
+<script>
+/* ================= ตั้งค่า ================= */
+const APPS_SCRIPT_URL = '';   // ← ใช้ URL Web App เดียวกับหน้าลงทะเบียนงาน (ลงท้าย /exec)
+const MAX_RETRY = 10;
+const REQUEST_TIMEOUT_MS = 30000;
+const MAX_LEAVE_DAYS = 60;
+/* ========================================== */
+
+const $ = id => document.getElementById(id);
+const MONTHS = ['มกราคม','กุมภาพันธ์','มีนาคม','เมษายน','พฤษภาคม','มิถุนายน','กรกฎาคม','สิงหาคม','กันยายน','ตุลาคม','พฤศจิกายน','ธันวาคม'];
+const fmtDate = s => { const [y,m,d] = s.split('-').map(Number); return d+' '+MONTHS[m-1]+' '+y; };
+const dayCount = (a,b) => { const p=a.split('-').map(Number), q=b.split('-').map(Number); return Math.round((Date.UTC(q[0],q[1]-1,q[2])-Date.UTC(p[0],p[1]-1,p[2]))/86400000)+1; };
+
+(function(){const s=$('sky');for(let i=0;i<40;i++){const d=document.createElement('i');d.className='star';const z=Math.random()*4+2;d.style.cssText='left:'+Math.random()*100+'%;width:'+z+'px;height:'+z+'px;animation-duration:'+(6+Math.random()*8)+'s;animation-delay:-'+Math.random()*12+'s';s.appendChild(d);}})();
+
+let requestId = null, lastSig = null, sending = false;
+
+function setErr(id,msg){ const e=$('e-'+id); if(!e) return; e.textContent=msg; e.classList.toggle('show',!!msg); }
+function banner(msg,kind){ const b=$('banner'); b.textContent=msg||''; b.className='banner'+(msg?' show '+kind:''); }
+
+document.addEventListener('focusin',e=>{ if(/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) && matchMedia('(max-width:700px)').matches) setTimeout(()=>e.target.scrollIntoView({block:'center',behavior:'smooth'}),300); });
+['empId','name','dept','reason','startDate','endDate'].forEach(id=>$(id).addEventListener('input',()=>{$(id).classList.remove('invalid');setErr(id,'');updateDays();}));
+
+function updateDays(){
+  const a=$('startDate').value, b=$('endDate').value, box=$('daysBox');
+  if(!a||!b){ box.classList.add('hidden'); return null; }
+  const n=dayCount(a,b); box.classList.remove('hidden');
+  if(n<1){ box.className='days bad'; box.textContent='วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่มต้น'; return n; }
+  box.className='days'; box.innerHTML='<b id="days">'+n+'</b>วัน (นับรวมวันหยุดสุดสัปดาห์)'; return n;
+}
+
+function validate(){
+  let first=null; const bad=(el,id,msg)=>{ el.classList.add('invalid'); setErr(id,msg); if(!first) first=el; };
+  ['empId','name','dept','startDate','endDate','reason'].forEach(id=>{ $(id).classList.remove('invalid'); setErr(id,''); });
+  if(!$('empId').value.trim()) bad($('empId'),'empId','กรุณากรอกรหัสพนักงาน');
+  if(!$('name').value.trim()) bad($('name'),'name','กรุณากรอกชื่อ - นามสกุล');
+  if(!$('dept').value.trim()) bad($('dept'),'dept','กรุณาระบุแผนก / ฝ่าย');
+  const a=$('startDate').value, b=$('endDate').value;
+  if(!a) bad($('startDate'),'startDate','กรุณาเลือกวันที่เริ่มต้น');
+  if(!b) bad($('endDate'),'endDate','กรุณาเลือกวันที่สิ้นสุด');
+  if(a&&b){ const n=dayCount(a,b);
+    if(n<1) bad($('endDate'),'endDate','วันที่สิ้นสุดต้องไม่ก่อนวันที่เริ่มต้น');
+    else if(n>MAX_LEAVE_DAYS) bad($('endDate'),'endDate','เลือกได้ไม่เกิน '+MAX_LEAVE_DAYS+' วัน'); }
+  if(first) first.scrollIntoView({behavior:'smooth',block:'center'});
+  return !first;
+}
+
+function uuid(){
+  if(crypto.randomUUID) return crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return (c==='x'?r:(r&3|8)).toString(16);});
+}
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+let busyTimer=null;
+function busyOn(){ const t0=Date.now(); $('busyTime').textContent=0; $('busy').classList.remove('hidden'); busyTimer=setInterval(()=>{$('busyTime').textContent=Math.round((Date.now()-t0)/1000);},500); }
+function busyOff(){ clearInterval(busyTimer); $('busy').classList.add('hidden'); }
+function busyNote(h){ $('busyMsg').innerHTML=h; }
+
+async function postOnce(payload){
+  const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(),REQUEST_TIMEOUT_MS);
+  try{
+    const res=await fetch(APPS_SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:ctl.signal,redirect:'follow'});
+    if(!res.ok) throw new Error('HTTP '+res.status);
+    return await res.json();
+  } finally { clearTimeout(t); }
+}
+async function sendWithRetry(payload){
+  await sleep(Math.random()*500);
+  let lastMsg='';
+  for(let i=0;i<=MAX_RETRY;i++){
+    try{
+      const r=await postOnce(payload);
+      if(r&&(r.status==='ok'||r.status==='duplicate')) return r;
+      if(r&&r.status==='error'&&r.code!=='server') return r;
+      lastMsg=(r&&r.message)||'เซิร์ฟเวอร์ไม่ว่าง';
+    }catch(e){ lastMsg='เชื่อมต่อไม่สำเร็จ'; }
+    if(i===MAX_RETRY) break;
+    busyNote('ระบบมีผู้ใช้งานจำนวนมาก กำลังลองส่งอีกครั้ง ('+(i+1)+'/'+MAX_RETRY+')<br><b>กรุณาอย่าปิดหน้านี้</b>');
+    await sleep(Math.min(20000,1000*Math.pow(2,i))*(0.5+Math.random()));
+  }
+  return {status:'failed',message:lastMsg};
+}
+
+let pending=null;
+function buildPayload(){
+  const payload={type:'leave',empId:$('empId').value.trim(),name:$('name').value.trim(),dept:$('dept').value.trim(),
+    startDate:$('startDate').value,endDate:$('endDate').value,reason:$('reason').value.trim()};
+  const sig=JSON.stringify(payload);
+  if(!requestId||sig!==lastSig){ requestId=uuid(); lastSig=sig; }
+  payload.requestId=requestId; return payload;
+}
+$('form').addEventListener('submit',ev=>{
+  ev.preventDefault();
+  if(sending) return;
+  banner('');
+  if(!validate()) return;
+  if(!APPS_SCRIPT_URL){ banner('ยังไม่ได้ตั้งค่า APPS_SCRIPT_URL ใน leave.html','bad'); return; }
+  pending=buildPayload();
+  const p=pending, t=$('cfTable'); t.innerHTML='';
+  t.append(row('รหัสพนักงาน',p.empId),row('ชื่อ - นามสกุล',p.name),row('แผนก / ฝ่าย',p.dept),
+    row('หยุดตั้งแต่วันที่',fmtDate(p.startDate)),row('ถึงวันที่',fmtDate(p.endDate)),
+    row('จำนวนวัน',dayCount(p.startDate,p.endDate)+' วัน'),row('หมายเหตุ',p.reason||'-'));
+  $('cfAck').checked=false; $('cfOk').disabled=true;
+  $('cfModal').classList.remove('hidden'); $('cfModal').querySelector('.box').scrollTop=0;
+});
+$('cfAck').addEventListener('change',()=>{ $('cfOk').disabled=!$('cfAck').checked; });
+$('ntOpen').addEventListener('click',()=>{ $('ntList').innerHTML=document.querySelector('#pgInfo ul').innerHTML; $('ntModal').classList.remove('hidden'); $('ntModal').querySelector('.box').scrollTop=0; });
+$('ntOk').addEventListener('click',()=>$('ntModal').classList.add('hidden'));
+$('cfBack').addEventListener('click',()=>{ $('cfModal').classList.add('hidden'); pending=null; });
+$('cfOk').addEventListener('click',async()=>{
+  if(sending||!pending||!$('cfAck').checked) return;
+  const payload=pending; $('cfModal').classList.add('hidden');
+  sending=true; const btn=$('submitBtn'); btn.disabled=true;
+  busyNote('ระบบกำลังประมวลผล อาจใช้เวลา 10–30 วินาที<br><b>กรุณาอย่าปิดหน้านี้หรือกดซ้ำ</b>'); busyOn();
+  const r=await sendWithRetry(payload);
+  busyOff(); sending=false; btn.disabled=false; pending=null;
+  if(r.status==='ok'){ banner(''); showSummary(payload,r); }
+  else if(r.status==='duplicate'){
+    setErr('empId','รหัสพนักงานนี้ส่งแบบสำรวจไว้แล้ว ไม่สามารถส่งเพิ่มได้'+(r.timestamp?' (เมื่อ '+r.timestamp+')':'')); $('empId').classList.add('invalid');
+    $('empId').scrollIntoView({behavior:'smooth',block:'center'});
+  } else banner((r.message||'ส่งข้อมูลไม่สำเร็จ')+' — ข้อมูลที่กรอกยังอยู่ครบ กรุณากดยืนยันอีกครั้ง','bad');
+});
+
+
+/* ไฟประดับ */
+function buildLights(){
+  const box=$('lights'); box.innerHTML=''; const W=innerWidth, n=Math.max(12,Math.round(W/34)), arcs=Math.max(3,Math.round(W/150));
+  const cols=['#ff4d4d','#ffd34d','#45d483','#4db8ff'], pts=[];
+  const yAt=x=>{const f=((x/W)*arcs)%1; return 8+16*Math.sin(Math.PI*f);};
+  for(let x=0;x<=W;x+=6) pts.push(x+','+yAt(x).toFixed(1));
+  box.insertAdjacentHTML('beforeend','<svg viewBox="0 0 '+W+' 60" preserveAspectRatio="none"><polyline points="'+pts.join(' ')+'" fill="none" stroke="#1f3b2f" stroke-width="2"/></svg>');
+  for(let i=0;i<n;i++){const x=(i+.5)/n*W, b=document.createElement('i'); b.className='bulb'; const c=cols[i%4];
+    b.style.cssText='left:'+x+'px;top:'+(yAt(x)+1)+'px;background:'+c+';box-shadow:0 0 12px 2px '+c+';animation-delay:-'+(Math.random()*1.8).toFixed(2)+'s'; box.appendChild(b);}
+}
+buildLights(); addEventListener('resize',buildLights);
+function confetti(){
+  const box=document.createElement('div'); box.className='confetti'; const cols=['#c62832','#14503c','#d4a93c','#ffffff','#e85a64'];
+  for(let i=0;i<80;i++){const p=document.createElement('i'); const d=2.4+Math.random()*2.4;
+    p.style.cssText='left:'+Math.random()*100+'%;background:'+cols[i%cols.length]+';--dx:'+((Math.random()-.5)*160)+'px;--rot:'+(Math.random()*900-450)+'deg;animation-duration:'+d+'s;animation-delay:'+(Math.random()*.6)+'s;width:'+(6+Math.random()*6)+'px';
+    box.appendChild(p);}
+  document.body.appendChild(box); setTimeout(()=>box.remove(),6000);
+}
+function show(p){ $('pgInfo').classList.toggle('hidden',p==='form'); $('pgForm').classList.toggle('hidden',p!=='form'); window.scrollTo(0,0); }
+$('ack').addEventListener('change',()=>{ $('goForm').disabled=!$('ack').checked; });
+$('goForm').addEventListener('click',()=>{ if(!$('ack').checked) return; try{location.hash='form';}catch(e){} show('form'); });
+$('goInfo').addEventListener('click',()=>{ try{history.replaceState(null,'',location.pathname+location.search);}catch(e){} show('info'); });
+function row(k,v){ const tr=document.createElement('tr'); const a=document.createElement('td'),b=document.createElement('td'); a.textContent=k; b.textContent=v; b.style.whiteSpace='pre-line'; tr.append(a,b); return tr; }
+function showSummary(p,r){
+  const t=$('sumTable'); t.innerHTML='';
+  t.append(row('เลขอ้างอิง',p.requestId.slice(0,8).toUpperCase()),row('บันทึกเมื่อ',r.timestamp||''),
+    row('รหัสพนักงาน',p.empId),row('ชื่อ - นามสกุล',p.name),row('แผนก / ฝ่าย',p.dept),
+    row('วันที่ต้องการหยุด (เริ่ม)',fmtDate(p.startDate)),row('วันที่ต้องการหยุด (สิ้นสุด)',fmtDate(p.endDate)),
+    row('จำนวนวัน',(r.days||dayCount(p.startDate,p.endDate))+' วัน'),row('หมายเหตุ',p.reason||'-'));
+  $('okModal').classList.remove('hidden'); $('okModal').querySelector('.box').scrollTop=0; confetti();
+}
+$('okClose').addEventListener('click',()=>{
+  $('okModal').classList.add('hidden'); $('form').reset(); requestId=null; lastSig=null; banner('');
+  $('daysBox').classList.add('hidden'); document.querySelectorAll('.invalid').forEach(e=>e.classList.remove('invalid'));
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+</body>
+</html>
